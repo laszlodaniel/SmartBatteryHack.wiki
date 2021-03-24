@@ -31,15 +31,7 @@ Y-bit: 1 - full access mode disabled
        0 - full access mode enabled
 ```
 
-Battery pack makers usually don't bother changing default security keys.  
-Two examples:
-
-```
-1234 5678
-0414 3672
-```
-
-Example:
+Unsealing example:
 
 ```
 54 read word
@@ -58,9 +50,9 @@ In unsealed mode some registers become writable and you can change parameters th
 
 1. Send Unseal (0031) or Full Access (0032) command to **ManufacturerAccess (00)**.
 2. Read 160-bit message M from **ManufacturerInput (2F)** in the format 0xAABBCCDDEEFFGGHHIIJJKKLLMMNNOOPPQQRRSSTT, where AA is LSB.
-3. Generate SHA-1 input block B1 of 512 bytes (total input =128-bit unseal/full access key KD + 160 bit message M + 1 + 159 0s + 100100000).
+3. Generate SHA-1 input block B1 of 512 bits (total input = 128-bit unseal/full access key KD + 160 bit message M + 1 + 159 0s + 000100100000 + 000100100000 + 000100100000 + 000100100000).
 4. Generate SHA-1 hash HMAC1 using B1.
-5. Generate SHA-1 input block B2 of 512 bytes (total input =128-bit unseal/full access key KD + 160 bit hash HMAC1 + 1 + 159 0s + 100100000).
+5. Generate SHA-1 input block B2 of 512 bits (total input = 128-bit unseal/full access key KD + 160 bit hash HMAC1 + 1 + 159 0s + 000100100000 + 000100100000 + 000100100000 + 000100100000).
 6. Generate SHA-1 hash HMAC2 using B2.
 7. Write 160-bit hash HMAC2 to **ManufacturerInput (2F)** in the format 0xAABBCCDDEEFFGGHHIIJJKKLLMMNNOOPPQQRRSSTT, where AA is LSB.
 8. Device compares hash HMAC2 with internal calculated hash HMAC3. If it matches, device allows UNSEALED/FULL ACCESS mode indicated with the **OperationStatus (54)** [SEC1],[SEC0] flags.
@@ -72,15 +64,7 @@ In unsealed mode some registers become writable and you can change parameters th
 First the battery needs to be unsealed before proceeding further.  
 The 32-bit FullAccessKey needs to be written in 2 parts to the **ManufacturerAccess (00)** register. The elapsed time between the 2 writes needs to be less than 4 seconds. Failed attempt locks out further attempts for 4 seconds.
 
-Battery pack makers usually don't bother changing default security keys.  
-Two examples:
-
-```
-2234 5678
-FFFF FFFF
-```
-
-Example:
+Enable full access mode example:
 
 ```
 54 read word
@@ -117,14 +101,11 @@ Refer to the same steps described in the "How to unseal" part.
 
 In either security mode the 32-bit PFKey needs to be written in 2 parts to the **ManufacturerAccess (00)** register. The elapsed time between the 2 writes needs to be less than 4 seconds. Failed attempt locks out further attempts for 4 seconds.
 
+Example goes on like unsealing, only the key is different. Check corresponding registers afterwards to see if failure flags were cleared.
 
-Battery pack makers usually don't bother changing default security keys.  
-Two examples:
+# How to authenticate battery
 
-```
-3234 5678
-2673 1712
-```
+TODO
 
 # How to seal battery
 
@@ -138,6 +119,9 @@ FFFF: sealed, full access mode disabled
 
 # Summary of default security keys
 
+Battery pack makers usually don't bother changing default security keys.  
+Here are a few examples worth trying.
+
 ```
 [60] UnSealKey:     1234 5678 or 0414 3672
 [61] FullAccessKey: 2234 5678 or FFFF FFFF
@@ -148,9 +132,11 @@ FFFF: sealed, full access mode disabled
 [66] AuthenKey0:    0123 4567
 ```
 
+Note that for SHA-1 authentication different keys are used.
+
 # Notes on word byte-order
 
-Usually battery controllers handle the byte-order inside a word in a reversed manner (LSB). The keys shown above contain the bytes in regular order, so they need to be reversed either by hand or by software.
+Usually battery controllers handle the byte-order inside a word in a reversed manner (LSB). The keys shown above contain the bytes in regular order (MSB), so they need to be reversed either by hand or by software.
 
 Example:
 
