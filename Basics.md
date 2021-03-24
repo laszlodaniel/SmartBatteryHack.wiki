@@ -117,6 +117,15 @@ Refer to the same steps described in the "How to unseal" part.
 
 In either security mode the 32-bit PFKey needs to be written in 2 parts to the **ManufacturerAccess (00)** register. The elapsed time between the 2 writes needs to be less than 4 seconds. Failed attempt locks out further attempts for 4 seconds.
 
+
+Battery pack makers usually don't bother changing default security keys.  
+Two examples:
+
+```
+3234 5678
+2673 1712
+```
+
 # How to seal battery
 
 To reduce security access write 0020 to **ManufacturerAccess (00)** register.
