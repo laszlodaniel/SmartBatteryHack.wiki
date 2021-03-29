@@ -132,7 +132,12 @@ Here are a few examples worth trying.
 [66] AuthenKey0:    0123 4567
 ```
 
-Note that for SHA-1 authentication different keys are used.
+Note that for SHA-1 authentication different keys are used.  
+From the [BQ8050 datasheet](https://github.com/laszlodaniel/SmartBatteryHack/raw/master/Datasheets/BQ8050_specsheet.pdf) the only known 128-bit authentication key:
+
+```
+CBA4CBA4CBA4CBA4C317C317C317C317
+```
 
 # Notes on word byte-order
 
