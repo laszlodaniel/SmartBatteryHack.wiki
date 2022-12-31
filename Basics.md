@@ -50,9 +50,9 @@ In unsealed mode some registers become writable and you can change parameters th
 
 1. Send Unseal (0031) or Full Access (0032) command to **ManufacturerAccess (00)**.
 2. Read 160-bit message M from **ManufacturerInput (2F)** in the format 0xAABBCCDDEEFFGGHHIIJJKKLLMMNNOOPPQQRRSSTT, where AA is LSB.
-3. Generate SHA-1 input block B1 of 512 bits (total input = 128-bit unseal/full access key KD + 160 bit message M + 1 + 159 0s + 000100100000 + 000100100000 + 000100100000 + 000100100000).
+3. Generate SHA-1 input block B1 of 512 bits (total input = 128-bit unseal/full access key KD + 160 bit message M + 1 + 159 0s + zero padded 64-bit representation of the decimal number 288).
 4. Generate SHA-1 hash HMAC1 using B1.
-5. Generate SHA-1 input block B2 of 512 bits (total input = 128-bit unseal/full access key KD + 160 bit hash HMAC1 + 1 + 159 0s + 000100100000 + 000100100000 + 000100100000 + 000100100000).
+5. Generate SHA-1 input block B2 of 512 bits (total input = 128-bit unseal/full access key KD + 160 bit hash HMAC1 + 1 + 159 0s + zero padded 64-bit representation of the decimal number 288).
 6. Generate SHA-1 hash HMAC2 using B2.
 7. Write 160-bit hash HMAC2 to **ManufacturerInput (2F)** in the format 0xAABBCCDDEEFFGGHHIIJJKKLLMMNNOOPPQQRRSSTT, where AA is LSB.
 8. Device compares hash HMAC2 with internal calculated hash HMAC3. If it matches, device allows UNSEALED/FULL ACCESS mode indicated with the **OperationStatus (54)** [SEC1],[SEC0] flags.
